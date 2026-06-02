@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Clone</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"/>
+</head>
+
+<body>
+
+<header>
+
+  <div class="navbar">
+
+    <div class="navlogo border">
+      <div class="logo"></div>
+    </div>
+
+    <div class="nav-address border">
+      <p class="add-first">Deliver to</p>
+
+      <div class="add-icon">
+        <i class="fa-solid fa-location-dot"></i>
+        <p class="add-sec">India</p>
+      </div>
+    </div>
+
+    <div class="nav-search">
+
+      <select class="search-select">
+        <option>All</option>
+      </select>
+
+      <input placeholder="Search Amazon" type="text" class="input">
+
+      <div class="search-icon">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+
+    </div>
+
+    <div class="nav-signin border">
+      <p><span>Hello, sign in</span></p>
+      <p class="nav-second">Account & Lists</p>
+    </div>
+
+    <div class="nav-return border">
+      <p><span>Returns</span></p>
+      <p class="nav-second">& Orders</p>
+    </div>
+
+    <div class="nav-cart border" onclick="openCart()">
+  <i class="fa-solid fa-cart-shopping"></i>
+  Cart
+  <span id="cart-count">0</span>
+</div>
+
+  </div>
+
+  <div class="panel">
+
+    <div class="panel-all border">
+      <i class="fa-solid fa-bars"></i>
+      All
+    </div>
+
+    <div class="panel-ops">
+      <p class="border">Today's Deals</p>
+      <p class="border">Customer Service</p>
+      <p class="border">Registry</p>
+      <p class="border">Gift Cards</p>
+      <p class="border">Sell</p>
+    </div>
+
+    <div class="panel-deals border">
+      Shop deals in Electronics
+    </div>
+
+  </div>
+
+</header>
+
+<!-- HERO SECTION -->
+
+<div class="hero-section">
+
+  <div class="hero-msg">
+    <p>
+      You are on amazon.com. You can also shop on Amazon India for millions of products with fast local delivery.
+      <a href="#">Click here to go to amazon.in</a>
+    </p>
+  </div>
+
+</div>
+<!-- ADD THIS BELOW HERO SECTION -->
+
+<div class="sale-timer">
+    🔥 Mega Sale Ends In:
+    <span id="countdown"></span>
+</div>
+
+<div class="main-container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>Categories</h2>
+
+        <ul>
+            <li onclick="filterProducts('all')">All</li>
+            <li onclick="filterProducts('electronics')">Electronics</li>
+            <li onclick="filterProducts('fashion')">Fashion</li>
+            <li onclick="filterProducts('furniture')">Furniture</li>
+            <li onclick="filterProducts('beauty')">Beauty</li>
+        </ul>
+
+    </div>
+
+    <!-- PRODUCTS -->
+
+    <div class="shop-section">
+      <div class="box electronics">
+  <div class="box-content">
+    <h2>Gaming Laptop</h2>
+    <div class="box-img" style="background-image:url('https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=800&auto=format&fit=crop')"></div>
+    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <h3>₹69,999</h3>
+    <button onclick="addToCart('Gaming Laptop',69999)">Add to Cart</button>
+  </div>
+</div>
+
+<div class="box electronics">
+  <div class="box-content">
+    <h2>Smart Watch</h2>
+    <div class="box-img" style="background-image:url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=800&auto=format&fit=crop')"></div>
+    <div class="stars">⭐⭐⭐⭐☆</div>
+    <h3>₹4,999</h3>
+    <button onclick="addToCart('Smart Watch',4999)">Add to Cart</button>
+  </div>
+</div>
+
+<div class="box fashion">
+  <div class="box-content">
+    <h2>Men's Jacket</h2>
+    <div class="box-img" style="background-image:url('https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=800&auto=format&fit=crop')"></div>
+    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <h3>₹2,299</h3>
+    <button onclick="addToCart('Mens Jacket',2299)">Add to Cart</button>
+  </div>
+</div>
+
+<div class="box fashion">
+  <div class="box-content">
+    <h2>Sports T-Shirt</h2>
+    <div class="box-img"
+style="background-image:url('https://images.pexels.com/photos/428340/pexels-photo-428340.jpeg')">
+</div>
+    <div class="stars">⭐⭐⭐⭐☆</div>
+    <h3>₹799</h3>
+    <button onclick="addToCart('Sports T-Shirt',799)">Add to Cart</button>
+  </div>
+</div>
+
+<div class="box furniture">
+  <div class="box-content">
+    <h2>Office Chair</h2>
+   <div class="box-img"
+style="background-image:url('https://images.pexels.com/photos/1957478/pexels-photo-1957478.jpeg')">
+</div>
+    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <h3>₹7,999</h3>
+    <button onclick="addToCart('Office Chair',7999)">Add to Cart</button>
+  </div>
+</div>
+
+<div class="box furniture">
+  <div class="box-content">
+    <h2>Wooden Table</h2>
+    <div class="box-img" style="background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800&auto=format&fit=crop')"></div>
+    <div class="stars">⭐⭐⭐⭐☆</div>
+    <h3>₹9,999</h3>
+    <button onclick="addToCart('Wooden Table',9999)">Add to Cart</button>
+  </div>
+</div>
+
+<div class="box beauty">
+  <div class="box-content">
+    <h2>Perfume</h2>
+    <div class="box-img" style="background-image:url('https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=800&auto=format&fit=crop')"></div>
+    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <h3>₹1,299</h3>
+    <button onclick="addToCart('Perfume',1299)">Add to Cart</button>
+  </div>
+</div>
+
+<div class="box beauty">
+  <div class="box-content">
+    <h2>Face Wash</h2>
+    <div class="box-img" style="background-image:url('https://images.unsplash.com/photo-1556228578-8c89e6adf883?q=80&w=800&auto=format&fit=crop')"></div>
+    <div class="stars">⭐⭐⭐⭐☆</div>
+    <h3>₹399</h3>
+    <button onclick="addToCart('Face Wash',399)">Add to Cart</button>
+  </div>
+</div>
+
+<div class="box appliances">
+  <div class="box-content">
+    <h2>Air Fryer</h2>
+    <div class="box-img" style="background-image:url('https://images.unsplash.com/photo-1586201375761-83865001e31c?q=80&w=800&auto=format&fit=crop')"></div>
+    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <h3>₹5,499</h3>
+    <button onclick="addToCart('Air Fryer',5499)">Add to Cart</button>
+  </div>
+</div>
+
+<div class="box appliances">
+  <div class="box-content">
+    <h2>Microwave Oven</h2>
+    <div class="box-img" style="background-image:url('https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?q=80&w=800&auto=format&fit=crop')"></div>
+    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <h3>₹8,999</h3>
+    <button onclick="addToCart('Microwave Oven',8999)">Add to Cart</button>
+  </div>
+</div>
+  <!-- BOX 1 -->
+  <div class="box electronics">
+
+    <div class="box-content">
+
+      <h2>Wireless Headphones</h2>
+
+      <div class="box-img"
+      onclick="openProduct(
+      'Wireless Headphones',
+      '₹2,999',
+      'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=800&auto=format&fit=crop'
+      )"
+      style="background-image:url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=800&auto=format&fit=crop')">
+      </div>
+
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+
+      <h3>₹2,999</h3>
+
+      <button onclick="addToCart('Wireless Headphones',2999)">
+        Add to Cart
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- BOX 2 -->
+  <div class="box fashion">
+
+    <div class="box-content">
+
+      <h2>Fashion Shoes</h2>
+
+      <div class="box-img"
+      onclick="openProduct(
+      'Fashion Shoes',
+      '₹1,499',
+      'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop'
+      )"
+      style="background-image:url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop')">
+      </div>
+
+      <div class="stars">⭐⭐⭐⭐☆</div>
+
+      <h3>₹1,499</h3>
+
+      <button onclick="addToCart('Fashion Shoes',1499)">
+        Add to Cart
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- BOX 3 -->
+  <div class="box furniture">
+
+    <div class="box-content">
+
+      <h2>Modern Sofa</h2>
+
+      <div class="box-img"
+      onclick="openProduct(
+      'Modern Sofa',
+      '₹12,999',
+      'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800&auto=format&fit=crop'
+      )"
+      style="background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800&auto=format&fit=crop')">
+      </div>
+
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+
+      <h3>₹12,999</h3>
+
+      <button onclick="addToCart('Modern Sofa',12999)">
+        Add to Cart
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- BOX 4 -->
+  <div class="box beauty">
+
+    <div class="box-content">
+
+      <h2>Beauty Kit</h2>
+
+      <div class="box-img"
+      onclick="openProduct(
+      'Beauty Kit',
+      '₹899',
+      'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&auto=format&fit=crop'
+      )"
+      style="background-image:url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&auto=format&fit=crop')">
+      </div>
+
+      <div class="stars">⭐⭐⭐⭐☆</div>
+
+      <h3>₹899</h3>
+
+      <button onclick="addToCart('Beauty Kit',899)">
+        Add to Cart
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- BOX 5 -->
+  <div class="box fashion">
+
+    <div class="box-content">
+
+      <h2>Clothes</h2>
+
+      <div class="box-img"
+      onclick="openProduct(
+      'Clothes',
+      '₹1,999',
+      'https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=800&auto=format&fit=crop'
+      )"
+      style="background-image:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=800&auto=format&fit=crop')">
+      </div>
+
+      <div class="stars">⭐⭐⭐⭐☆</div>
+
+      <h3>₹1,999</h3>
+
+      <button onclick="addToCart('Clothes',1999)">
+        Add to Cart
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- BOX 6 -->
+  <div class="box beauty">
+
+    <div class="box-content">
+
+      <h2>Health & Personal Care</h2>
+
+      <div class="box-img"
+      onclick="openProduct(
+      'Health & Personal Care',
+      '₹799',
+      'https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=800&auto=format&fit=crop'
+      )"
+      style="background-image:url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=800&auto=format&fit=crop')">
+      </div>
+
+      <div class="stars">⭐⭐⭐⭐☆</div>
+
+      <h3>₹799</h3>
+
+      <button onclick="addToCart('Health & Personal Care',799)">
+        Add to Cart
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- BOX 7 -->
+  <div class="box electronics">
+
+    <div class="box-content">
+
+      <h2>Electronics</h2>
+
+      <div class="box-img"
+      onclick="openProduct(
+      'Electronics',
+      '₹24,999',
+      'https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=800&auto=format&fit=crop'
+      )"
+      style="background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=800&auto=format&fit=crop')">
+      </div>
+
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+
+      <h3>₹24,999</h3>
+
+      <button onclick="addToCart('Electronics',24999)">
+        Add to Cart
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- BOX 8 -->
+  <div class="box fashion">
+
+    <div class="box-content">
+
+      <h2>Pet Care</h2>
+
+      <div class="box-img"
+      onclick="openProduct(
+      'Pet Care',
+      '₹599',
+      'https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=800&auto=format&fit=crop'
+      )"
+      style="background-image:url('https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=800&auto=format&fit=crop')">
+      </div>
+
+      <div class="stars">⭐⭐⭐⭐☆</div>
+
+      <h3>₹599</h3>
+
+      <button onclick="addToCart('Pet Care',599)">
+        Add to Cart
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="foot-panel-1">
+    Back to top
+  </div>
+
+  <div class="foot-panel-2">
+
+    <ul>
+      <p>Get to Know Us</p>
+      <a>About Amazon</a>
+      <a>Careers</a>
+      <a>Press Releases</a>
+      <a>Amazon Science</a>
+    </ul>
+
+    <ul>
+      <p>Connect with Us</p>
+      <a>Facebook</a>
+      <a>Twitter</a>
+      <a>Instagram</a>
+    </ul>
+
+    <ul>
+      <p>Make Money with Us</p>
+      <a>Sell on Amazon</a>
+      <a>Amazon Global Selling</a>
+      <a>Become an Affiliate</a>
+      <a>Advertise Your Products</a>
+    </ul>
+
+    <ul>
+      <p>Let Us Help You</p>
+      <a>Your Account</a>
+      <a>Returns Centre</a>
+      <a>Purchase Protection</a>
+      <a>Amazon App Download</a>
+      <a>Help</a>
+    </ul>
+
+  </div>
+
+  <div class="foot-panel-3">
+    <div class="logo2"></div>
+  </div>
+
+  <div class="foot-panel-4">
+
+    <div class="pages">
+      <a>Conditions of Use & Sale</a>
+      <a>Privacy Notice</a>
+      <a>Interest-Based Ads</a>
+    </div>
+
+    <div class="copyright">
+      © 1996-2025, Amazon.com, Inc. or its affiliates
+    </div>
+
+  </div>
+
+</footer>
+<!-- LOGIN MODAL -->
+
+<div class="login-modal" id="loginModal">
+
+  <div class="login-box">
+
+    <span class="close-btn" onclick="closeLogin()">&times;</span>
+
+    <h2>Login</h2>
+
+    <input type="text" id="username" placeholder="Enter Username">
+
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="loginUser()">Login</button>
+
+  </div>
+
+</div>
+<!-- PRODUCT DETAIL MODAL -->
+
+<div class="product-modal" id="productModal">
+
+  <div class="product-detail-box">
+
+    <span class="close-btn" onclick="closeProduct()">&times;</span>
+
+    <img id="detail-image">
+
+    <h2 id="detail-title"></h2>
+
+    <p id="detail-price"></p>
+
+    <div class="review-section">
+
+      <h3>Customer Reviews</h3>
+
+      <p>⭐⭐⭐⭐⭐ Amazing product quality!</p>
+      <p>⭐⭐⭐⭐ Very comfortable and stylish.</p>
+      <p>⭐⭐⭐⭐⭐ Worth every rupee.</p>
+
+    </div>
+
+    <button onclick="fakeBuyNow()">Buy Now</button>
+
+  </div>
+
+</div>
+
+<!-- CART -->
+
+<!-- CART -->
+
+<div class="cart-box">
+
+    <h2>🛒 Shopping Cart</h2>
+
+    <div id="cart-items">
+
+        <p class="empty-cart">
+            No items added yet
+        </p>
+
+    </div>
+
+    <h3 id="total-price">
+        Total: ₹0
+    </h3>
+
+</div>
+
+<!-- CHECKOUT PAGE -->
+
+<div class="checkout-page" id="checkoutPage">
+
+    <div class="checkout-box">
+
+        <h2>Checkout</h2>
+
+        <input type="text" placeholder="Full Name">
+
+        <input type="text" placeholder="Address">
+
+        <input type="text" placeholder="Card Number">
+
+        <button onclick="placeOrder()">
+            Place Order
+        </button>
+
+    </div>
+
+</div>
+<script src="script.js"></script>
+<div id="cartSidebar" class="cart-sidebar">
+
+    <div class="cart-header">
+        <h2>🛒 Your Cart</h2>
+        <span onclick="closeCart()">&times;</span>
+    </div>
+
+    <div id="sidebar-cart-items"></div>
+
+    <h3 id="sidebar-total-price">
+        Total: ₹0
+    </h3>
+
+</div>
+</body>
+</html>
